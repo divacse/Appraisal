@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vidyashilp Portfolio</title>
+<style>
+  /* ===== BODY ===== */
+  body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #0078d4, #6a1b9a, #e91e63);
+    color: #222;
+  }
+
+  /* ===== NAVBAR ===== */
+  .navbar {
+    width: 100%;
+    padding: 30px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0078d4, #6a1b9a, #e91e63);
+  }
+  .navbar img {
+    height: 60px;
+    width: auto;
+  }
+
+  /* ===== MAIN LAYOUT ===== */
+  .main-layout {
+    display: flex;
+    min-height: calc(100vh - 100px); /* adjust for navbar */
+    gap: 0;
+  }
+
+  /* ===== LEFT PROFILE ===== */
+  .left-col {
+    width: 15%;
+    min-width: 180px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url('https://vidyashilp.edu.in/wp-content/uploads/2025/07/bodymob1.png') !important;
+     background-size: cover;       /* makes it fill the area */
+     background-position: center;  /* centers the image */
+     background-repeat: no-repeat; /* prevents tiling */
+    padding: 20px 10px;
+    background: #fefefe;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.05);
+  }
+  .profile-card {
+    text-align: center;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    max-width: 260px;
+    box-shadow: 0 4px 25px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+  }
+  .profile-card:hover { transform: translateY(-5px); }
+  .profile-card img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-bottom: 4px solid #6a1b9a;
+  }
+  .card-content {
+    padding: 10px 8px 20px;
+  }
+  .card-content h2 { margin: 0; font-size: 20px; color: #6a1b9a; }
+  .card-content p { margin-top: 6px; font-size: 14px; line-height: 1.4; color: #444; }
+
+
+
+
+  /* ===== RIGHT SLIDER ===== */
+  .right-col {
+    width: 85%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+  }
+  .slider-wrapper {
+    width: 100%;
+    max-width: 1100px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    background: #fff;
+  }
+
+  /* ===== NAV BUTTONS OUTSIDE SLIDE ===== */
+.slider-wrapper {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    background: #fff;
+    padding: 0 40px; /* space for arrows outside */
+}
+
+.nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 26px;
+    background: rgba(0,0,0,0.4);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    padding: 10px 14px;
+    cursor: pointer;
+    z-index: 10;
+    transition: background 0.3s;
+}
+#prevBtn { left: -20px; }   /* outside left */
+#nextBtn { right: -20px; }  /* outside right */
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+    .main-layout { flex-direction: column; }
+    .left-col, .right-col { width: 100%; padding: 20px; }
+    .slide { flex-direction: column; text-align: left; gap: 10px; }
+    .slide img { width: 100%; max-width: 400px; margin-bottom: 15px; }
+    .slide-content { padding: 0; }
+    .slide-content ul { padding-left: 15px; margin-top: 8px;}
+    .slide-content ul li { margin-bottom: 10px; line-height: 1.4; }
+    .slide-content p { line-height: 1.4; }
+}
+
+  .slides-container {
+    display: flex;
+    transition: transform 0.6s ease-in-out;
+  }
+  .slide {
+    flex: 0 0 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 40px;
+    box-sizing: border-box;
+  }
+
+  @keyframes fadeInZoom {
+    0% {
+      opacity: 0.7;
+      transform: scale(0.95);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes fadeInZoom {
+    0% {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+
+  .slide img {
+    width: 50%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 12px;
+  }
+  .slide-content {
+    flex: 1;
+    word-wrap: break-word;
+  }
+  .slide-content h3 { color: #0078d4; font-size: 18px; margin-bottom: 6px; }
+  .slide-content h2 { font-size: 32px; margin: 6px 0; color: #002f87 !important; }
+  .slide-content h4 { font-size: 16px; font-weight: normal; color: #777; margin-bottom: 10px; }
+  .slide-content p { font-size: 18px; color: #444; line-height: 1.6; }
+  .slide-content ul { margin-top: 12px; padding-left: 20px;font-size: 18px; }
+  .slide-content ul li { margin-bottom: 20px; color: #555; }
+
+  /* ===== NAV BUTTONS ===== */
+  .nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 26px;
+    background: rgba(0,0,0,0.4);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    padding: 10px 14px;
+    cursor: pointer;
+    z-index: 10;
+    transition: background 0.3s;
+  }
+  .nav-btn:hover { background: rgba(0,0,0,0.7); }
+  #prevBtn { left: 15px; }
+  #nextBtn { right: 15px; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .main-layout { flex-direction: column; }
+    .left-col, .right-col { width: 100%; padding: 20px; }
+    .slide { flex-direction: column; text-align: center; }
+    .slide img { width: 100%; max-width: 400px; margin-bottom: 15px; }
+    .slide-content { padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<div class="navbar">
+  <img src="https://vidyashilp.edu.in/be-bold/print-b2/asests/images/logo.png" alt="Vidyashilp Logo">
+</div>
+
+<!-- ===== MAIN LAYOUT ===== -->
+<div class="main-layout">
+
+  <!-- LEFT PROFILE COLUMN -->
+  <div class="left-col">
+      <div class="profile-card">
+          <img src="https://vidyashilpimages.com/1/prof.png" alt="Divakar R">
+          <div class="card-content">
+              <h2>Divakar R</h2>
+              <p>Web Developer<br>Marketing Team<br>Vidyashilp University</p>
+          </div>
+      </div>
+  </div>
+
+  <!-- RIGHT SLIDER COLUMN -->
+  <div class="right-col">
+      <div class="slider-wrapper">
+          <div class="slides-container" id="slidesContainer"></div>
+          <button class="nav-btn" id="prevBtn">&#10094;</button>
+          <button class="nav-btn" id="nextBtn">&#10095;</button>
+      </div>
+  </div>
+
+</div>
+
+<!-- ===== SLIDER SCRIPT ===== -->
+<script>
+const slides = [
+{
+  kicker: '',
+  kickerSub: '',
+  title: 'Events Overview',
+  sub: '',
+  desc: 'Developed and maintained high-impact event microsites, dynamic application portals, and automated in-house workflows seamlessly integrated with CRM systems, local databases, ticketing, and email automation — streamlining the entire event journey from registration to engagement.',
+  list: [
+    '<b style="color:black;font-weight: bold;">Summer School</b> — Designed an engaging landing page and interactive application portal integrated with CRM and automated email ticketing workflows.',
+    '<b style="color:black;font-weight: bold;">FOHE</b> — Built a responsive landing page with a custom in-house application management portal and real-time ticketing integration.',
+    '<b style="color:black;font-weight: bold;">India Rising</b> — Developed a branded event portal with pledge registration and an automated digital certificate generator for participants.'
+
+  ],
+  image: 'https://vidyashilp.edu.in/wp-content/uploads/2025/10/MixCollage-17-Oct-2025-05-58-PM-7455-scaled.jpg'
+},
+{
+  kicker: '',
+  kickerSub: '',
+  title: 'Landing Pages & Micro-sites',
+  sub: 'Wellness, Women in IEEE, Centre for Learning & more',
+  desc: 'Designed and developed landing pages for various university departments and initiatives based on specific requests and requirements from faculty and coordinators. Each page was carefully crafted using reusable CMS-driven components, maintaining consistent institutional branding and optimized responsive layouts — ensuring faster deployment, accessibility compliance, and seamless integration within the university’s digital ecosystem.',
+
+  list: [
+    '<b style="color:black;">Wellness Centre</b>, <b style="color:black;">Women in IEEE</b>, <b style="color:black;">Centre for Learning</b>',
+    '<b style="color:black;">Big Data Event</b>, <b style="color:black;">Equal Opportunity Cell</b>, <b style="color:black;">CMRG</b>, <b style="color:black;">SC/ST Cell</b>, <b style="color:black;">Public Disclosures</b>'
+
+  ],
+  image: 'https://vidyashilpimages.com/1/2.jpg'
+},
+{
+  kicker: '',
+  kickerSub: '',
+  title: 'Dynamic Academic Brochures',
+  sub: 'Program-wise downloads with CRM & OTP',
+  desc: 'Built a dynamic, on-demand brochure generator system integrated with CRM for real-time lead tracking and analytics. The platform enabled program-specific brochure downloads while incorporating secure email-based OTP verification for user authentication. This ensured verified lead data, improved engagement insights, and seamless synchronization with the university’s CRM workflows.',
+  list: [
+    '<b style="color:black;font-weight: bold;">Program-specific brochure downloads</b>',
+  '<b style="color:black;font-weight: bold;">Email-based OTP verification for secure access</b>',
+  '<b style="color:black;font-weight: bold;">Real-time CRM and analytics tracking for leads</b>'
+  ],
+  image: 'https://vidyashilpimages.com/1/3.jpg'
+},
+{
+  kicker: '',
+  kickerSub: '',
+  title: 'Forms & Workflows',
+  sub: 'Study at VU, Coffee Chat, Campus Tour, Contact Us',
+  desc: 'Upgraded and standardized multiple academic forms to ensure consistency, accuracy, and smoother data collection across departments. Each form was integrated with the CRM, featuring dynamic field validations and secure server-side verification flows. This enhanced data integrity, reduced submission errors, and streamlined the overall academic form management process.',
+  list: [
+    '<b style="color:black;font-weight: bold;">Updated academic forms with standardized layouts </b>',
+  '<b style="color:black;font-weight: bold;">Seamless CRM integration and server-side validation flows </b>'
+  ],
+  image: 'https://vidyashilpimages.com/1/4.jpg'
+},
+{
+  kicker: '',
+  kickerSub: '',
+  title: 'Website Updates',
+  sub: 'Banners, Spotlights, Events & News',
+  desc: 'Managed and updated dynamic homepage elements including banners, spotlight features, and event sections to maintain a consistent visual language across the website. Ensured timely content refreshes, visual alignment with brand guidelines, and smooth coordination with internal teams for regular website maintenance.',
+  list: [
+    '<b style="color:#000;">Banner image management</b>',
+    '<b style="color:#000;">Spotlight,News & latest events updates</b>'
+  ],
+  image: 'https://vidyashilpimages.com/1/5.jpg'
+},
+{
+  kicker: '',
+  kickerSub: '',
+  title: 'Dynamic Blog Portal',
+  sub: 'Publish faster to web',
+  desc: 'Developed an in-house dynamic blog management portal to simplify content publishing and reduce turnaround time. The system included streamlined workflows for quick publishing, advanced tagging options, and built-in SEO meta management tools — empowering content teams to publish, optimize, and schedule posts efficiently without technical support.',
+
+  list: [
+    '<b style="color:#000;">Quick publish workflow</b>',
+    '<b style="color:#000;">SEO & tagging support</b>'
+  ],
+  image: 'https://vidyashilpimages.com/1/6.jpg'
+},
+{
+  kicker: '',
+  kickerSub: '',
+  title: 'Faculty Updates',
+  sub: 'New faculty onboarding pages',
+  desc: 'Created static faculty profile pages for all new faculty members, following a structured approval process with the registrar. Manually updated profiles with faculty research, publications, and achievements to ensure that all information remained accurate and up-to-date as per departmental requests.',
+  list: [
+    '<b style="color:#000;">Profile generator</b>',
+    '<b style="color:#000;">Approval workflow</b>'
+  ],
+
+  image: 'https://vidyashilpimages.com/1/7.jpg'
+},
+{
+  kicker: '',
+  kickerSub: '',
+  title: 'Digital Certificates',
+  sub: 'Email OTP & auto PDF',
+  desc: 'Developed a digital certificate generation system for the "Writing as Pedagogy" program. The platform verifies participant emails via OTP, automatically generates personalized PDF certificates, and ensures secure and accurate delivery. This streamlined the certification process, reduced manual effort, and allowed participants to receive their certificates instantly.',
+  list: [
+    '<b style="color:#000;">Email OTP verification</b>',
+    '<b style="color:#000;">Auto PDF generation (html2pdf)</b>'
+  ],
+  image: 'https://vidyashilpimages.com/1/81.jpg'
+},
+{
+  kicker: '',
+  kickerSub: '',
+  title: 'Office of Global Initiatives',
+  sub: 'Landing & integrations',
+  desc: 'Currently developing a dedicated landing page and a lightweight portal for the Office of Global Initiatives. The project focuses on creating a visually engaging interface while planning seamless integrations with internal systems. This will enable better information dissemination, smooth user interactions, and streamlined workflows for global initiatives.',
+list: [
+  '<b style="color:#000;">Landing page in progress</b>',
+  '<b style="color:#000;">Integration planning</b>'
+  ],
+  image: 'https://vidyashilpimages.com/1/9.jpg'
+},
+{
+  kicker: '',
+  kickerSub: '',
+  title: 'Weekly Reports',
+  sub: 'Reporting & dashboards',
+  desc: 'Compiled and shared comprehensive weekly reports covering events, spotlight features, and news updates with the Vice-Chancellor and Registrar. The reports were distributed via email to ensure timely communication and informed decision-making across departments.',
+list: [
+  '<b style="color:#000;">Weekly summaries</b>',
+  '<b style="color:#000;">CSV exports & email distribution</b>'
+  ],
+  image: 'https://vidyashilpimages.com/1/10.jpg'
+},
+
+{
+  kicker: '',
+  kickerSub: '',
+  title: 'Open House',
+  sub: 'Interactive Questionnaire & Reporting',
+  desc: 'Developed an interactive questionnaire page for the Open House event, displayed on a large TV screen module for live engagement. Based on participants’ choices, the system generates real-time flowcharts highlighting student interests and suggested study paths. Automated reports and personalized emailers are sent to participants, providing insights and enhancing follow-up engagement.',
+  list: [
+    '<b style="color:#000;">Interactive questionnaire on large screen</b>',
+    '<b style="color:#000;">Flowchart generation based on responses</b>',
+    '<b style="color:#000;">Automated email reports</b>'
+  ],
+  image: 'https://vidyashilpimages.com/1/12.jpg'
+},
+
+
+
+{
+  kicker: '',
+  kickerSub: '',
+  title: 'PhD Application Portal',
+  sub: 'Complete dynamic module',
+  desc: 'Rebuilt the PhD application form and portal to streamline the application process for both students and administrators. The system allows applicants to easily submit forms, while administrators can efficiently manage submissions, download student records, and track progress. The improved workflows enhanced data accuracy, reduced manual effort, and provided a centralized platform for all PhD application-related activities.',
+  list: [
+    '<b style="color:#000;">Dynamic application module</b>',
+    '<b style="color:#000;">In-house portal for downloads</b>'
+  ],
+  image: 'https://vidyashilpimages.com/1/11.jpg'
+},
+
+{
+  kicker: '',
+  kickerSub: '',
+  title: '',
+  sub: '',
+  desc: '',
+  list: [],
+  image: 'https://vidyashilpimages.com/1/thk.png',
+style: {
+  display: 'flex',
+  justifyContent: 'center',
+  alignItems: 'center',
+  height: '100%',
+  width: '100%',
+  background: 'linear-gradient(135deg, #0078d4, #6a1b9a, #e91e63), url(https://vidyashilpimages.com/1/thk.png)',
+  backgroundSize: 'cover',
+  backgroundPosition: '50% center', // centers vertically, 50% horizontally
+  backgroundRepeat: 'no-repeat',
+  animation: 'fadeInZoom 2s ease-in-out'
+}
+}
+
+];
+
+// ===== GENERATE SLIDES =====
+const container = document.getElementById("slidesContainer");
+slides.forEach(slide => {
+  const liItems = slide.list.map(item => `<li>${item}</li>`).join('');
+  container.innerHTML += `
+    <div class="slide">
+      <img src="${slide.image}" alt="${slide.title}">
+      <div class="slide-content">
+        <h3>${slide.kicker}  <small>${slide.kickerSub}</small></h3>
+        <h2>${slide.title}</h2>
+        <h4>${slide.sub}</h4>
+        <p>${slide.desc}</p>
+        <ul>${liItems}</ul>
+      </div>
+    </div>
+  `;
+});
+
+// ===== SLIDER FUNCTIONALITY =====
+let index = 0;
+function updateSlide() {
+  container.style.transform = `translateX(-${index * 100}%)`;
+}
+document.getElementById("nextBtn").addEventListener("click", () => {
+  index = (index + 1) % slides.length;
+  updateSlide();
+});
+document.getElementById("prevBtn").addEventListener("click", () => {
+  index = (index - 1 + slides.length) % slides.length;
+  updateSlide();
+});
+</script>
+</body>
+</html>
